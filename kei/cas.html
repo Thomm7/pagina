@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cigarettes After Sex - Catálogo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica', 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(to bottom, #1a1a1b, #1a1f2e);
+            color: #fff;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+        
+        .logo {
+            font-size: 3.5rem;
+            letter-spacing: 8px;
+            margin-bottom: 15px;
+            font-weight: 300;
+            text-transform: uppercase;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.7;
+            margin-bottom: 20px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+        
+        .nav {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+            letter-spacing: 1px;
+        }
+        
+        .nav a:hover {
+            opacity: 1;
+        }
+        
+        .album-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .album-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .album-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .album-image {
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .album-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+            filter: grayscale(100%) contrast(120%);
+        }
+        
+        .album-card:hover .album-image img {
+            transform: scale(1.05);
+            filter: grayscale(70%) contrast(120%);
+        }
+        
+        .album-info {
+            padding: 20px;
+        }
+        
+        .album-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+        
+        .album-year {
+            font-size: 1rem;
+            opacity: 0.7;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .album-tracks {
+            margin-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 15px;
+        }
+        
+        .track {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .track:last-child {
+            border-bottom: none;
+        }
+        
+        .track-number {
+            opacity: 0.7;
+            margin-right: 10px;
+        }
+        
+        .listen-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+        
+        .listen-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .about {
+            margin: 60px 0;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .about h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+        
+        .about p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+            opacity: 0.9;
+            max-width: 800px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            color: #fff;
+            font-size: 1.5rem;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+        
+        .social-links a:hover {
+            opacity: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .album-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .logo {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="logo">Cigarettes After Sex</h1>
+            <p class="subtitle">DISCografía •</p>
+            <div class="nav">
+                <a href="#albums">Álbumes</a>
+                <a href="#about">Biografía</a>
+               
+               
+                <a href="https://shop.spotify.com/es-419/artist/1QAJqy2dA3ihHBFIHRphZj/store?utm_medium=app-release&utm_source=spotify&utm_content=&utm_term=00a4662b889f7ffb6e81f3813876105ef6de69d67e9024fdefa641&utm_promo=&container_platform=&utm_campaign=">Tienda</a>
+                 <a href="index.html">volver al inicio </a>
+            </div>
+        </header>
+        
+        <section id="albums">
+            <h2 style="text-align: center; margin-bottom: 40px; font-weight: 300; letter-spacing: 3px;">ÁLBUMES</h2>
+            <div class="album-grid">
+                
+                <div class="album-card">
+                    <div class="album-image">
+                        <img src="img/cas1.jpg" alt="Cigarettes After Sex">
+                    </div>
+                    <div class="album-info">
+                        <h3 class="album-title">Cigarettes After Sex</h3>
+                        <span class="album-year">2017 • LP</span>
+                        <p>El álbum debut homónimo de la banda, caracterizado por su sonido dream pop y letras introspectivas.</p>
+                        <div class="album-tracks">
+                            <div class="track"><span class="track-number">1.</span> K.</div>
+                            <div class="track"><span class="track-number">2.</span> Each Time You Fall In Love</div>
+                            <div class="track"><span class="track-number">3.</span> Sunsetz</div>
+                            <div class="track"><span class="track-number">4.</span> Apocalypse</div>
+                            <div class="track"><span class="track-number">5.</span> Flash</div>
+                        </div>
+                        <a href="https://open.spotify.com/album/5chTLnnxlxQVAgEv6YbEBe" class="listen-btn">ESCUCHAR AHORA</a>
+                    </div>
+                </div>
+                
+                
+                <div class="album-card">
+                    <div class="album-image">
+                        <img src="img/cas2.jpg" alt="Cry">
+                    </div>
+                    <div class="album-info">
+                        <h3 class="album-title">Cry</h3>
+                        <span class="album-year">2019 • LP</span>
+                        <p>Segundo álbum de estudio que profundiza en el sonido característico de la banda con melodías etéreas.</p>
+                        <div class="album-tracks">
+                            <div class="track"><span class="track-number">1.</span> Don't Let Me Go</div>
+                            <div class="track"><span class="track-number">2.</span> Kiss It Off Me</div>
+                            <div class="track"><span class="track-number">3.</span> Heavenly</div>
+                            <div class="track"><span class="track-number">4.</span> You're All I Want</div>
+                            <div class="track"><span class="track-number">5.</span> Cry</div>
+                            
+                        </div>
+                        <a href=" https://open.spotify.com/album/63yRRBtLX8eqbOLD6f0y9U" class="listen-btn">ESCUCHAR AHORA</a>
+                    </div>
+                </div>
+                
+                
+                <div class="album-card">
+                    <div class="album-image">
+                        <img src="img/cas3.jpg" alt="B-sides & Rarities">
+                    </div>
+                    <div class="album-info">
+                        <h3 class="album-title">Bubblegum</h3>
+                        <span class="album-year">2023 •LP</span>
+                        
+                        <div class="album-tracks">
+                            <div class="track"><span class="track-number">1.</span> Bubblegum</div>
+                            <div class="track"><span class="track-number">2.</span> Stop Waiting</div>
+                            <br>
+                            <br>
+                            <br>
+                            <br>
+                            <br>
+                            <br>
+                            <br>
+                            <br>
+                            
+                        </div>
+                        <a href="https://open.spotify.com/album/1altYQrIlTUBxLKPEkVxgh " class="listen-btn">ESCUCHAR AHORA</a>
+                    </div>
+                </div>
+                <div class="album-card">
+                    <div class="album-image">
+                        <img src="img/cas4.png" alt="B-sides & Rarities">
+                    </div>
+                    <div class="album-info">
+                        <h3 class="album-title">I.</h3>
+                        <span class="album-year">2012 •LP</span>
+                       
+                        <div class="album-tracks">
+                            <div class="track"><span class="track-number">1.</span> Nothing´s Gonna Hurt You Baby</div>
+                            <div class="track"><span class="track-number">2.</span> I´m a Firefighter</div>
+                            <div class="track"><span class="track-number">3.</span> Dreaming of You</div>
+                            <div class="track"><span class="track-number">4.</span> Starry Eyes</div>
+                        </div>
+                        <a href="https://open.spotify.com/album/7Li2N39grodaHIg2QU7MSk" class="listen-btn">ESCUCHAR AHORA</a>
+                    </div>
+                </div>
+                <div class="album-card">
+                    <div class="album-image">
+                        <img src="img/cas5.jpg" alt="B-sides & Rarities">
+                    </div>
+                    <div class="album-info">
+                        <h3 class="album-title">Affection.</h3>
+                        <span class="album-year">2015 •LP</span>
+                       
+                        <div class="album-tracks">
+                            <div class="track"><span class="track-number">1.</span> Affection</div>
+                            <div class="track"><span class="track-number">2.</span> Keep on Loving You</div>
+                           <br>
+                           <br>
+                           <br>
+                        </div>
+                        <a href="https://open.spotify.com/album/3gbJSNFlAe2CjqIjMOeMw1 " class="listen-btn">ESCUCHAR AHORA</a>
+                    </div>
+                </div>
+                <div class="album-card">
+                    <div class="album-image">
+                        <img src="img/cas6.jpg" alt="B-sides & Rarities">
+                    </div>
+                    <div class="album-info">
+                        <h3 class="album-title">K.</h3>
+                        <span class="album-year">2016 •LP</span>
+                 
+                        <div class="album-tracks">
+                            <div class="track"><span class="track-number">1.</span> K.</div>
+                            <br>
+                           <br>
+                           <br>
+                           <br>
+                           
+                        </div>
+                        <a href="https://open.spotify.com/album/0egZgk1nYjeR2a7MGR8AY8" class="listen-btn">ESCUCHAR AHORA</a>
+                    </div>
+                </div>
+                <div class="album-card">
+                    <div class="album-image">
+                        <img src="img/cas7.png" alt="B-sides & Rarities">
+                    </div>
+                    <div class="album-info">
+                        <h3 class="album-title">Each Time You Fall in Love.</h3>
+                        <span class="album-year">2017 •LP</span>
+                       
+                        <div class="album-tracks">
+                            <div class="track"><span class="track-number">1.</span> Each Time You Fall in Love</div>
+                             <br>
+                           <br>
+                           <br>
+                           <br>
+                           <br>
+                           
+                        </div>
+                        <a href="https://open.spotify.com/album/6zXH9V6cMJkhGPXDDHoF5T" class="listen-btn">ESCUCHAR AHORA</a>
+                    </div>
+                </div>
+                <div class="album-card">
+                    <div class="album-image">
+                        <img src="img/cas8.png" alt="B-sides & Rarities">
+                    </div>
+                    <div class="album-info">
+                        <h3 class="album-title">Crush.</h3>
+                        <span class="album-year">2018 •LP</span>
+                       
+                        <div class="album-tracks">
+                            <div class="track"><span class="track-number">1.</span> Crush</div>
+                            <div class="track"><span class="track-number">2.</span> Sesame Syrup</div>
+                            <br>
+                           <br>
+                           <br>
+                           <br>
+                           
+                        </div>
+                        <a href="https://open.spotify.com/album/7GP4MgXqq3JNMmY5yslvky" class="listen-btn">ESCUCHAR AHORA</a>
+                    </div>
+                </div>
+                <div class="album-card">
+                    <div class="album-image">
+                        <img src="https://i.discogs.com/MzVEJnt3PJ3wiLhD7kupsFUKSirbmLldrPRyyBsxOG8/rs:fit/g:sm/q:90/h:600/w:595/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMxMTkw/MTM0LTE3MjExMzUy/ODktMTM3Ny5qcGVn.jpeg" alt="B-sides & Rarities">
+                    </div>
+                    <div class="album-info">
+                        <h3 class="album-title">X´s.</h3>
+                        <span class="album-year">2018 •LP</span>
+                       
+                        <div class="album-tracks">
+                            <div class="track"><span class="track-number">1.</span> X´s</div>
+                            <div class="track"><span class="track-number">2.</span> Tejano Blue</div>
+                            <div class="track"><span class="track-number">3.</span> Sirver sable</div>
+                            <div class="track"><span class="track-number">4.</span> Hideaway</div>
+                            <div class="track"><span class="track-number">5.</span> Holding you, Holding me </div>  
+                        </div>
+                        <a href="https://open.spotify.com/album/2nVPmbiBiR3CrAqDnw1inZ" class="listen-btn">ESCUCHAR AHORA</a>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+        
+        <section id="about" class="about">
+            <h2>SOBRE LA BANDA</h2>
+            <p>Cigarettes After Sex es una banda estadounidense de dream pop y slowcore formada en El Paso, Texas, en 2008 por Greg Gonzalez. La banda es conocida por su sonido etéreo, letras románticas y a menudo melancólicas, y las voces susurradas de Gonzalez.</p>
+            <p>Su música ha sido descrita como "dream pop con elementos de shoegaze y ambient", creando una atmósfera íntima y onírica que ha capturado a audiencias alrededor del mundo.</p>
+            <p>El nombre de la banda evoca la sensación de calma y nostalgia que se experimenta después de la intimidad, un sentimiento que impregna toda su música.</p>
+        </section>
+       
+        
+        <footer>
+            <p>© 2023 CIGARETTES AFTER SEX. TODOS LOS DERECHOS RESERVADOS.</p>
+            <div class="social-links">
+                <a href="https://open.spotify.com/album/5chTLnnxlxQVAgEv6YbEBe"><i class="fab fa-spotify"></i></a>
+                
+                <a href="https://www.instagram.com/cigsaftersex"><i class="fab fa-instagram"></i></a>
+               
+                <a href="https://www.youtube.com/channel/UCqNxhPZoLJ81i5QaK4nqn8A"><i class="fab fa-youtube"></i></a>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

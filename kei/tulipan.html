@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tulipanes Elegantes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="icon" href="img/flowers.png" type="image/x-icon">
+   <style>
+
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Raleway', sans-serif;
+            background: linear-gradient(to bottom, #0c2461, #1e3799, #4a69bd);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        header {
+            margin-bottom: 40px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            animation: fadeIn 1.5s ease-out;
+        }
+        
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+            background: linear-gradient(to right, #ff6b6b, #ff8e8e, #ff6b6b);
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+        
+        p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+        
+        .garden-container {
+            position: relative;
+            width: 100%;
+            min-height: 500px;
+            margin: 40px 0;
+            perspective: 1000px;
+        }
+        
+        .garden {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+        
+        .ground {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(to top, #5c7c10, #82c91e);
+            border-radius: 50% 50% 0 0;
+            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .tulip {
+            position: absolute;
+            bottom: 120px;
+            transform-origin: bottom center;
+            animation: sway 6s ease-in-out infinite;
+            z-index: 1;
+        }
+        
+        .tulip:nth-child(1) {
+            left: 15%;
+            animation-delay: 0s;
+        }
+        
+        .tulip:nth-child(2) {
+            left: 30%;
+            animation-delay: 0.7s;
+        }
+        
+        .tulip:nth-child(3) {
+            left: 45%;
+            animation-delay: 1.4s;
+        }
+        
+        .tulip:nth-child(4) {
+            left: 60%;
+            animation-delay: 2.1s;
+        }
+        
+        .tulip:nth-child(5) {
+            left: 75%;
+            animation-delay: 2.8s;
+        }
+        
+        .stem {
+            position: relative;
+            width: 10px;
+            height: 180px;
+            background: linear-gradient(to bottom, #74b816, #5c940d);
+            border-radius: 5px;
+            margin: 0 auto;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .leaf {
+            position: absolute;
+            width: 50px;
+            height: 80px;
+            background: linear-gradient(to right, #74b816, #5c940d);
+            border-radius: 0 50% 50% 0;
+            z-index: 0;
+            transform-origin: left bottom;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .leaf-left {
+            left: 5px;
+            top: 70px;
+            transform: rotate(-5deg);
+            animation: leaf-left 8s ease-in-out infinite;
+        }
+        
+        .leaf-right {
+            right: -45px;
+            top: 110px;
+            transform: rotate(80deg) scaleX(-1);
+            animation: leaf-right 7s ease-in-out infinite;
+        }
+        
+        .flower {
+            position: relative;
+            width: 80px;
+            height: 90px;
+            margin-bottom: -10px;
+            transform-origin: bottom center;
+            animation: bloom 8s ease-in-out infinite;
+        }
+        
+        .petal {
+            position: absolute;
+            width: 45px;
+            height: 70px;
+            border-radius: 50% 50% 40% 40%;
+            transform-origin: bottom center;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .petal1 {
+            background: linear-gradient(to bottom, #ff6b6b, #ff4757);
+            transform: translateX(-50%) rotate(0deg);
+            left: 50%;
+            z-index: 3;
+        }
+        
+        .petal2 {
+            background: linear-gradient(to bottom, #ff6b6b, #ff4757);
+            transform: translateX(-50%) rotate(72deg);
+            left: 50%;
+            z-index: 3;
+        }
+        
+        .petal3 {
+            background: linear-gradient(to bottom, #ff6b6b, #ff4757);
+            transform: translateX(-50%) rotate(144deg);
+            left: 50%;
+            z-index: 3;
+        }
+        
+        .petal4 {
+            background: linear-gradient(to bottom, #ff6b6b, #ff4757);
+            transform: translateX(-50%) rotate(216deg);
+            left: 50%;
+            z-index: 3;
+        }
+        
+        .petal5 {
+            background: linear-gradient(to bottom, #ff6b6b, #ff4757);
+            transform: translateX(-50%) rotate(288deg);
+            left: 50%;
+            z-index: 3;
+        }
+        
+        .inner-petal {
+            position: absolute;
+            width: 25px;
+            height: 40px;
+            background: linear-gradient(to bottom, #ff9f43, #ff7f00);
+            border-radius: 50%;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 4;
+            box-shadow: 0 0 10px rgba(255, 159, 67, 0.5);
+        }
+        
+        /* Variantes de color */
+        .tulip.white .petal {
+            background: linear-gradient(to bottom, #ffffff, #f1f2f6);
+        }
+        
+        .tulip.white .inner-petal {
+            background: linear-gradient(to bottom, #ffeaa7, #fdcb6e);
+        }
+        
+        .tulip.yellow .petal {
+            background: linear-gradient(to bottom, #ffd32a, #ffa801);
+        }
+        
+        .tulip.yellow .inner-petal {
+            background: linear-gradient(to bottom, #fffa65, #ffeb3b);
+        }
+        
+        .tulip.purple .petal {
+            background: linear-gradient(to bottom, #9c88ff, #8c7ae6);
+        }
+        
+        .tulip.purple .inner-petal {
+            background: linear-gradient(to bottom, #e056fd, #be2edd);
+        }
+        
+        .tulip.pink .petal {
+            background: linear-gradient(to bottom, #ff9ff3, #f368e0);
+        }
+        
+        .tulip.pink .inner-petal {
+            background: linear-gradient(to bottom, #ffafcc, #fb6f92);
+        }
+        
+        .sun {
+            position: absolute;
+            top: 60px;
+            right: 80px;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(to bottom, #ffce54, #ffa801);
+            border-radius: 50%;
+            box-shadow: 0 0 40px #ffce54, 0 0 80px rgba(255, 206, 84, 0.5);
+            animation: pulse 8s ease-in-out infinite;
+        }
+        
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+            animation: float 20s ease-in-out infinite;
+        }
+        
+        .cloud1 {
+            width: 100px;
+            height: 40px;
+            top: 40px;
+            left: 20%;
+            animation-delay: 0s;
+        }
+        
+        .cloud2 {
+            width: 70px;
+            height: 30px;
+            top: 80px;
+            left: 60%;
+            animation-delay: 5s;
+        }
+        
+        .cloud3 {
+            width: 120px;
+            height: 50px;
+            top: 30px;
+            left: 70%;
+            animation-delay: 10s;
+        }
+        
+        .message-box {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 40px auto;
+            max-width: 800px;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            animation: fadeIn 2s ease-out;
+        }
+        
+        .message-box h2 {
+            margin-bottom: 20px;
+            font-size: 2rem;
+            font-family: 'Playfair Display', serif;
+            color: #ffd700;
+        }
+        
+        .message-box p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            margin: 15px 10px;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+        
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 7px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        footer {
+            margin-top: 50px;
+            padding: 20px;
+            font-size: 1rem;
+            opacity: 0.8;
+            text-align: center;
+        }
+        
+        /* Animaciones */
+        @keyframes sway {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+        
+        @keyframes bloom {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes leaf-left {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(-10deg); }
+        }
+        
+        @keyframes leaf-right {
+            0%, 100% { transform: rotate(80deg) scaleX(-1); }
+            50% { transform: rotate(85deg) scaleX(-1); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateX(0) translateY(0); }
+            25% { transform: translateX(-30px) translateY(5px); }
+            50% { transform: translateX(0) translateY(10px); }
+            75% { transform: translateX(30px) translateY(5px); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            p {
+                font-size: 1rem;
+            }
+            
+            .garden {
+                height: 300px;
+            }
+            
+            .stem {
+                height: 140px;
+            }
+            
+            .tulip {
+                transform: scale(0.8);
+            }
+            
+            .sun {
+                right: 30px;
+                width: 60px;
+                height: 60px;
+            }
+            
+            .cloud {
+                transform: scale(0.7);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Tulipanes Elegantes</h1>
+            <p>Disfruta de la belleza y elegancia de estos tulipanes animados, creados con CSS puro para deleitar tus sentidos.</p>
+        </header>
+        
+        <div class="garden-container">
+            <div class="garden">
+                <div class="ground"></div>
+                
+                <div class="tulip">
+                    <div class="flower">
+                        <div class="petal petal1"></div>
+                        <div class="petal petal2"></div>
+                        <div class="petal petal3"></div>
+                        <div class="petal petal4"></div>
+                        <div class="petal petal5"></div>
+                        <div class="inner-petal"></div>
+                    </div>
+                    <div class="stem">
+                        <div class="leaf leaf-left"></div>
+                        <div class="leaf leaf-right"></div>
+                    </div>
+                </div>
+                
+                <div class="tulip white">
+                    <div class="flower">
+                        <div class="petal petal1"></div>
+                        <div class="petal petal2"></div>
+                        <div class="petal petal3"></div>
+                        <div class="petal petal4"></div>
+                        <div class="petal petal5"></div>
+                        <div class="inner-petal"></div>
+                    </div>
+                    <div class="stem">
+                        <div class="leaf leaf-left"></div>
+                        <div class="leaf leaf-right"></div>
+                    </div>
+                </div>
+                
+                <div class="tulip yellow">
+                    <div class="flower">
+                        <div class="petal petal1"></div>
+                        <div class="petal petal2"></div>
+                        <div class="petal petal3"></div>
+                        <div class="petal petal4"></div>
+                        <div class="petal petal5"></div>
+                        <div class="inner-petal"></div>
+                    </div>
+                    
+                    <div class="stem">
+                        <div class="leaf leaf-left"></div>
+                        <div class="leaf leaf-right"></div>
+                    </div>
+                </div>
+                
+                <div class="tulip purple">
+                    <div class="flower">
+                        <div class="petal petal1"></div>
+                        <div class="petal petal2"></div>
+                        <div class="petal petal3"></div>
+                        <div class="petal petal4"></div>
+                        <div class="petal petal5"></div>
+                        <div class="inner-petal"></div>
+                    </div>
+                    <div class="stem">
+                        <div class="leaf leaf-left"></div>
+                        <div class="leaf leaf-right"></div>
+                    </div>
+                </div>
+                
+                <div class="tulip pink">
+                    <div class="flower">
+                        <div class="petal petal1"></div>
+                        <div class="petal petal2"></div>
+                        <div class="petal petal3"></div>
+                        <div class="petal petal4"></div>
+                        <div class="petal petal5"></div>
+                        <div class="inner-petal"></div>
+                    </div>
+                    <div class="stem">
+                        <div class="leaf leaf-left"></div>
+                        <div class="leaf leaf-right"></div>
+                    </div>
+                </div>
+                
+                <div class="sun"></div>
+                <div class="cloud cloud1"></div>
+                <div class="cloud cloud2"></div>
+                <div class="cloud cloud3"></div>
+            </div>
+        </div>
+        
+        <div class="message-box">
+            <h2>La Belleza de los Tulipanes</h2>
+            <p>Los tulipanes son flores que simbolizan el amor perfecto, la elegancia y el renacer de la naturaleza. Originarios de Turquía, se convirtieron en un símbolo de los Países Bajos y ahora son amados en todo el mundo.</p>
+            <p>Cada color transmite un mensaje diferente: el rojo representa el amor verdadero, el blanco simboliza el perdón, el amarillo irradia alegría, el púrpura denota realeza y el rosa expresa afecto y cuidado.</p>
+            <button class="btn">Descubrir Más</button>
+            <button class="btn">Compartir Belleza</button>
+        </div>
+        
+        
+    </div>
+</body>
+</html>

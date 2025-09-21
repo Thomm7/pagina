@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+   <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Corazones Musicales - Sin Repeticiones</title>
+   <link rel="icon" href="img/flowers.png" type="image/x-icon" />
+   <style>
+      * {
+         margin: 0;
+         padding: 0;
+         box-sizing: border-box;
+      }
+      
+      body {
+         background: linear-gradient(135deg, #0b1522 0%, #1a1f2e 100%);
+         min-height: 100vh;
+         display: flex;
+         flex-direction: column;
+         align-items: center;
+         justify-content: center;
+         font-family: 'Arial', sans-serif;
+         color: white;
+         padding: 20px;
+         overflow-x: hidden;
+      }
+      
+      .header {
+         text-align: center;
+         margin-bottom: 40px;
+         max-width: 800px;
+      }
+      
+      h1 {
+         font-size: 2.8rem;
+         margin-bottom: 15px;
+         background: linear-gradient(45deg, #666060, #575f60, #171716);
+         -webkit-background-clip: text;
+         -webkit-text-fill-color: transparent;
+         text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      }
+      
+      .subtitle {
+         font-size: 1.2rem;
+         opacity: 0.8;
+         margin-bottom: 30px;
+      }
+      
+    
+      
+      
+     
+      
+      .hearts-container {
+         display: flex;
+         flex-wrap: wrap;
+         justify-content: center;
+         gap: 40px;
+         max-width: 1400px;
+         margin: 0 auto;
+      }
+      
+      .heart-wrapper {
+         position: relative;
+         margin: 15px;
+      }
+      
+   
+      
+     
+      
+      .container {
+         width: 400px;
+         height: 400px;
+         position: relative;
+         transition: transform 0.5s ease;
+      }
+      
+      .container:hover {
+         transform: scale(1.03);
+      }
+      
+      p {
+         margin: 0;
+         font-weight: bold;
+         animation: latiendo 1.2s ease-in-out infinite;
+         position: absolute;
+         font-size: 14px;
+         cursor: default;
+         transition: all 0.3s ease;
+         text-shadow: 0 0 8px currentColor;
+      }
+      
+      p:hover {
+         transform: scale(1.8);
+         z-index: 100;
+         animation: none;
+      }
+      
+      /* Estilos para cada corazón */
+      .heart1 p {
+         color: #635e5e;
+      }
+      
+      .heart2 p {
+         color: #fcfdfd;
+      }
+      
+      .heart3 p {
+         color: #feca57;
+      }
+      
+      .amor {
+         position: absolute;
+         right: 190px;
+         bottom: 80px;
+         font-size: 24px !important;
+         z-index: 10;
+      }
+      
+      /* Animación de latido */
+      @keyframes latiendo {
+         0% { transform: scale(1); }
+         50% { transform: scale(1.1); }
+         100% { transform: scale(1); }
+      }
+      
+      /* Posicionamiento para todos los corazones */
+      .primera, .s-primera, .t-primera { position: absolute; right: 200px; bottom: 0; }
+      .segunda, .s-segunda, .t-segunda { position: absolute; right: 188px; bottom: 12px; }
+      .tercera, .s-tercera, .t-tercera { position: absolute; right: 172px; bottom: 20px; }
+      .cuarta, .s-cuarta, .t-cuarta { position: absolute; right: 164px; bottom: 28px; }
+      .quinta, .s-quinta, .t-quinta { position: absolute; right: 152px; bottom: 36px; }
+      .sexta, .s-sexta, .t-sexta { position: absolute; right: 140px; bottom: 48px; }
+      .septima, .s-septima, .t-septima { position: absolute; right: 128px; bottom: 60px; }
+      .octava, .s-octava, .t-octava { position: absolute; right: 116px; bottom: 72px; }
+      .novena, .s-novena, .t-novena { position: absolute; right: 112px; bottom: 84px; }
+      .decima, .s-decima, .t-decima { position: absolute; right: 100px; bottom: 96px; }
+      .decima1, .s-decima1, .t-decima1 { position: absolute; right: 88px; bottom: 108px; }
+      .decima2, .s-decima2, .t-decima2 { position: absolute; right: 80px; bottom: 120px; }
+      .decima3, .s-decima3, .t-decima3 { position: absolute; right: 80px; bottom: 132px; }
+      .decima4, .s-decima4, .t-decima4 { position: absolute; right: 80px; bottom: 132px; }
+      .decima5, .s-decima5, .t-decima5 { position: absolute; right: 80px; bottom: 144px; }
+      .decima6, .s-decima6, .t-decima6 { position: absolute; right: 84px; bottom: 156px; }
+      .decima7, .s-decima7, .t-decima7 { position: absolute; right: 88px; bottom: 168px; }
+      .decima8, .s-decima8, .t-decima8 { position: absolute; right: 96px; bottom: 180px; }
+      .decima9, .s-decima9, .t-decima9 { position: absolute; right: 104px; bottom: 192px; }
+      .vigesima, .s-vigesima, .t-vigesima { position: absolute; right: 112px; bottom: 204px; }
+      .vigesima1, .s-vigesima1, .t-vigesima1 { position: absolute; right: 140px; bottom: 216px; }
+      .vigesima2, .s-vigesima2, .t-vigesima2 { position: absolute; right: 164px; bottom: 204px; }
+      .vigesima3, .s-vigesima3, .t-vigesima3 { position: absolute; right: 176px; bottom: 192px; }
+      .vigesima4, .s-vigesima4, .t-vigesima4 { position: absolute; right: 184px; bottom: 180px; }
+      .vigesima5, .s-vigesima5, .t-vigesima5 { position: absolute; right: 192px; bottom: 168px; }
+      .vigesima6, .s-vigesima6, .t-vigesima6 { position: absolute; right: 200px; bottom: 152px; }
+      .primera-, .s-primera-, .t-primera- { position: absolute; left: 152px; bottom: 12px; }
+      .segunda-, .s-segunda-, .t-segunda- { position: absolute; right: 228px; bottom: 24px; }
+      .tercera-, .s-tercera-, .t-tercera- { position: absolute; right: 244px; bottom: 32px; }
+      .cuarta-, .s-cuarta-, .t-cuarta- { position: absolute; right: 252px; bottom: 44px; }
+      .quinta-, .s-quinta-, .t-quinta- { position: absolute; right: 276px; bottom: 56px; }
+      .sexta-, .s-sexta-, .t-sexta- { position: absolute; right: 284px; bottom: 68px; }
+      .septima-, .s-septima-, .t-septima- { position: absolute; right: 288px; bottom: 80px; }
+      .octava-, .s-octava-, .t-octava- { position: absolute; right: 300px; bottom: 92px; }
+      .novena-, .s-novena-, .t-novena- { position: absolute; right: 310px; bottom: 102px; }
+      .decima-, .s-decima-, .t-decima- { position: absolute; right: 316px; bottom: 112px; }
+      .decima-1, .s-decima-1, .t-decima-1 { position: absolute; right: 324px; bottom: 124px; }
+      .decima-2, .s-decima-2, .t-decima-2 { position: absolute; right: 340px; bottom: 128px; }
+      .decima-4, .s-decima-4, .t-decima-4 { position: absolute; right: 336px; bottom: 136px; }
+      .decima-5, .s-decima-5, .t-decima-5 { position: absolute; right: 344px; bottom: 152px; }
+      .decima-6, .s-decima-6, .t-decima-6 { position: absolute; right: 348px; bottom: 164px; }
+      .decima-7, .s-decima-7, .t-decima-7 { position: absolute; right: 332px; bottom: 176px; }
+      .decima-8, .s-decima-8, .t-decima-8 { position: absolute; right: 330px; bottom: 188px; }
+      .decima-9, .s-decima-9, .t-decima-9 { position: absolute; right: 324px; bottom: 198px; }
+      .vigesima-, .s-vigesima-, .t-vigesima- { position: absolute; right: 312px; bottom: 212px; }
+      .vigesima-1, .s-vigesima-1, .t-vigesima-1 { position: absolute; right: 296px; bottom: 223px; }
+      .vigesima-2, .s-vigesima-2, .t-vigesima-2 { position: absolute; right: 272px; bottom: 212px; }
+      .vigesima-3, .s-vigesima-3, .t-vigesima-3 { position: absolute; right: 256px; bottom: 200px; }
+      .vigesima-4, .s-vigesima-4, .t-vigesima-4 { position: absolute; right: 248px; bottom: 188px; }
+      .vigesima-5, .s-vigesima-5, .t-vigesima-5 { position: absolute; right: 240px; bottom: 172px; }
+      .vigesima-6, .s-vigesima-6, .t-vigesima-6 { position: absolute; right: 228px; bottom: 160px; }
+      .vigesima-7, .s-vigesima-7, .t-vigesima-7 { position: absolute; right: 228px; bottom: 152px; }
+      
+      .message {
+         text-align: center;
+         margin-top: 50px;
+         padding: 20px;
+         background: rgba(255, 255, 255, 0.05);
+         border-radius: 15px;
+         max-width: 800px;
+         backdrop-filter: blur(10px);
+         border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      
+      .message h2 {
+         margin-bottom: 15px;
+         color: #fdfcfc;
+      }
+      
+      .message p {
+         position: relative;
+         display: inline;
+         color: #afb8ba;
+         animation: none;
+         font-size: 1.1rem;
+      }
+      
+      @media (max-width: 1100px) {
+         .hearts-container {
+            flex-direction: column;
+            align-items: center;
+         }
+         
+         .container {
+            transform: scale(0.9);
+         }
+      }
+   </style>
+</head>
+<body>
+   <div class="header">
+      <h1>Corazones </h1>
+      
+   </div>
+
+   
+      
+   
+   
+   <div class="hearts-container">
+     
+      <div class="heart-wrapper">
+         
+         <div class="container heart1">    
+            <p class="amor">CAS</p>   
+            <p class="primera">Apocalypse</p>     
+            <p class="segunda">Dreaming</p>   
+            <p class="tercera">Sweet</p>    
+            <p class="cuarta">K.</p>    
+            <p class="quinta">Each Time</p> 
+            <p class="sexta">You're</p>
+            <p class="septima">All</p>    
+            <p class="octava">I</p>    
+            <p class="novena">Want</p>    
+            <p class="decima">Nothing's</p> 
+            <p class="decima1">Gonna</p>  
+            <p class="decima2">Hurt</p>  
+            <p class="decima3">You</p> 
+            <p class="decima4">Baby</p>    
+            <p class="decima5">Touch</p>   
+            <p class="decima6">Opera</p>   
+            <p class="decima7">House</p>  
+            <p class="decima8">Falling</p>    
+            <p class="decima9">In</p>  
+            <p class="vigesima">Love</p>  
+            <p class="vigesima1">Heavenly</p>  
+            <p class="vigesima2">Sunsetz</p>   
+            <p class="vigesima3">Truly</p>  
+            <p class="vigesima4">John</p>   
+            <p class="vigesima5">Wayne</p>   
+            <p class="vigesima6">Keep</p> 
+            <p class="primera-">On</p>  
+            <p class="segunda-">Loving</p>  
+            <p class="tercera-">You</p>  
+            <p class="cuarta-">Pure</p>     
+            <p class="quinta-">Angel</p>    
+            <p class="sexta-">Dream</p>     
+            <p class="septima-">Of</p>    
+            <p class="octava-">You</p> 
+            <p class="novena-">Every</p>    
+            <p class="decima-">Night</p>  
+            <p class="decima-1">Soft</p>   
+            <p class="decima-4">Embrace</p>   
+            <p class="decima-5">Warm</p>   
+            <p class="decima-6">Touch</p>     
+            <p class="decima-7">Neon</p> 
+            <p class="decima-8">Moon</p>  
+            <p class="decima-9">Glow</p>   
+            <p class="vigesima-">Shine</p>     
+            <p class="vigesima-1">Bright</p>   
+            <p class="vigesima-2">Like</p>    
+            <p class="vigesima-3">Stars</p>  
+            <p class="vigesima-4">Above</p>  
+            <p class="vigesima-5">Forever</p>  
+            <p class="vigesima-6">Always</p>    
+             
+         </div>
+      </div>
+      
+      
+      <div class="heart-wrapper">
+        
+         <div class="container heart2">    
+            <p class="amor">KEISY</p>   
+            <p class="s-primera">Affection</p>     
+            <p class="s-segunda">Kiss</p>   
+            <p class="s-tercera">It</p>    
+            <p class="s-cuarta">Off</p>    
+            <p class="s-quinta">You're</p> 
+            <p class="s-sexta">The</p>
+            <p class="s-septima">Only</p>    
+            <p class="s-octava">One</p>    
+            <p class="s-novena">I</p>    
+            <p class="s-decima">Love</p> 
+            <p class="s-decima1">Dream</p>  
+            <p class="s-decima2">Of</p>  
+            <p class="s-decima3">You</p> 
+            <p class="s-decima4">Every</p>    
+            <p class="s-decima5">Night</p>   
+            <p class="s-decima6">Soft</p>   
+            <p class="s-decima7">Touch</p>  
+            <p class="s-decima8">Warm</p>    
+            <p class="s-decima9">Embrace</p>  
+            <p class="s-vigesima">Sweet</p>  
+            <p class="s-vigesima1">Romance</p>  
+            <p class="s-vigesima2">Whisper</p>   
+            <p class="s-vigesima3">My</p>  
+            <p class="s-vigesima4">Name</p>   
+            <p class="s-vigesima5">Stay</p>   
+            <p class="s-vigesima6">With</p> 
+            <p class="s-primera-">Me</p>  
+            <p class="s-segunda-">Always</p>  
+            <p class="s-tercera-">Forever</p>  
+            <p class="s-cuarta-">Yours</p>     
+            <p class="s-quinta-">Eternal</p>    
+            <p class="s-sexta-">Flame</p>     
+            <p class="s-septima-">Passion</p>    
+            <p class="s-octava-">Desire</p> 
+            <p class="s-novena-">Craving</p>    
+            <p class="s-decima-">Need</p>  
+            <p class="s-decima-1">You</p>   
+            <p class="s-decima-4">Now</p>   
+            <p class="s-decima-5">More</p>   
+            <p class="s-decima-6">Than</p>     
+            <p class="s-decima-7">Ever</p> 
+            <p class="s-decima-8">My</p>  
+            <p class="s-decima-9">Heart</p>   
+            <p class="s-vigesima-">Beats</p>     
+            <p class="s-vigesima-1">For</p>   
+            <p class="s-vigesima-2">You</p>    
+            <p class="s-vigesima-3">Only</p>  
+            <p class="s-vigesima-4">You</p>  
+            <p class="s-vigesima-5">Always</p>  
+            <p class="s-vigesima-6">You</p>  
+               <p class="s-vigesima-6">Te amo</p>  
+            
+         </div>
+      </div>
+      
+     
+      <div class="heart-wrapper">
+       
+         <div class="container heart3">    
+            <p class="amor">CERATI</p>   
+            <p class="t-primera">Deja</p>     
+            <p class="t-segunda">Vu</p>   
+            <p class="t-tercera">Crimen</p>    
+            <p class="t-cuarta">Adiós</p>    
+            <p class="t-quinta">Buenos</p> 
+            <p class="t-sexta">Aires</p>
+            <p class="t-septima">Te</p>    
+            <p class="t-octava">Llevo</p>    
+            <p class="t-novena">Conmigo</p>    
+            <p class="t-decima">Puente</p> 
+            <p class="t-decima1">Pulsar</p>  
+            <p class="t-decima2">Lago</p>  
+            <p class="t-decima3">En</p> 
+            <p class="t-decima4">El</p>    
+            <p class="t-decima5">Cielo</p>   
+            <p class="t-decima6">Rapto</p>   
+            <p class="t-decima7">Arte</p>  
+            <p class="t-decima8">Fact</p>    
+            <p class="t-decima9">Fuerza</p>  
+            <p class="t-vigesima">Natural</p>  
+            <p class="t-vigesima1">Magia</p>  
+            <p class="t-vigesima2">Siempre</p>   
+            <p class="t-vigesima3">Es</p>  
+            <p class="t-vigesima4">Hoy</p>   
+            <p class="t-vigesima5">Cosas</p>   
+            <p class="t-vigesima6">Imposibles</p> 
+            <p class="t-primera-">Bocanada</p>  
+            <p class="t-segunda-">Ahí</p>  
+            <p class="t-tercera-">Vamos</p>  
+            <p class="t-cuarta-">Me</p>     
+            <p class="t-quinta-">Quedo</p>    
+            <p class="t-sexta-">Aquí</p>     
+            <p class="t-septima-">Al</p>    
+            <p class="t-octava-">Lado</p> 
+            <p class="t-novena-">Del</p>    
+            <p class="t-decima-">Camino</p>  
+            <p class="t-decima-1">Tabú</p>   
+            <p class="t-decima-4">Verbo</p>   
+            <p class="t-decima-5">Carne</p>   
+            <p class="t-decima-6">Y</p>     
+            <p class="t-decima-7">Naturaleza</p> 
+            <p class="t-decima-8">Jugaste</p>  
+            <p class="t-decima-9">A</p>   
+            <p class="t-vigesima-">Ser</p>     
+            <p class="t-vigesima-1">Te</p>   
+            <p class="t-vigesima-2">Para</p>    
+            <p class="t-vigesima-3">Tres</p>  
+            <p class="t-vigesima-4">Decibeles</p>  
+            <p class="t-vigesima-5">Motor</p>  
+            <p class="t-vigesima-6">Psicótico</p>    
+            
+         </div>
+      </div>
+   </div>
+   
+   <div class="message">
+      <h2>nota</h2>
+      <p>Puse canciones de Cas y cerati porque se lo mucho que te gusta su musica.</p>
+      
+   </div>
+</body>
+</html>
